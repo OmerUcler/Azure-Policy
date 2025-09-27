@@ -1,0 +1,38 @@
+{
+  "properties": {
+    "displayName": "App Services must have System Assigned Managed Identity enabled",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "This policy prevents creation of App Services without a system-assigned managed identity.",
+    "metadata": {
+      "version": "1.0.0",
+      "category": "App Service"
+    },
+    "parameters": {},
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Web/sites"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "identity.type",
+                "exists": "false"
+              },
+              {
+                "field": "identity.type",
+                "notEquals": "SystemAssigned"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "deny"
+      }
+    }
+  }
+}
